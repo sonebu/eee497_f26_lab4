@@ -107,18 +107,18 @@ def live(args):
             new = rtl_stream.frames(trackers)
             for fr in new:
                 t_last = time.monotonic()
-                try:
-                    s = np.asarray(sol.snapshot(fr))
-                except NotImplementedError as e:
-                    ax_t.set_title(str(e))
-                    continue
+                # ---------------- your two functions are called here ----------------
+                # snapshot(): one complex number per dongle, from this frame.
+                s = np.asarray(sol.snapshot(fr))
+                # The phase of dongle 1 against dongle 0, turned into an angle (the dots).
                 steps.append((fr.t - t0, angle_from_step(np.angle(s[1] * np.conj(s[0])), fr)))
+                # angle_spectrum(): on the last K snapshots, one value per angle in THETA.
                 snaps = (snaps + [s])[-K:]
-                try:
-                    p = np.asarray(sol.angle_spectrum(np.array(snaps), THETA, fr), float)
-                except NotImplementedError as e:
-                    ax_p.set_title(str(e))
+                if len(snaps) < K:
                     continue
+                p = np.asarray(sol.angle_spectrum(np.array(snaps), THETA, fr), float)
+                # Its peak is the angle (the line, and the marker in the bottom plot).
+                # ---------------------------------------------------------------------
                 peaks.append((fr.t - t0, THETA[np.argmax(p)]))
                 curve.set_data(THETA, 10 * np.log10(p / p.max()))
                 mark.set_xdata([peaks[-1][1]] * 2)

@@ -28,11 +28,11 @@ Steps:
    It lists the tones each dongle sees. Two of them are about 3 kHz apart; the beacon is the lower one, and scan marks it as B. Note the B of dongle 0. The clip column must stay under 0.1 %. If it does not, add --gain 30 (or lower) to every command.
    (gqrx finds B too: tune it to 868.000 MHz with its frequency correction at 0 ppm, and B is the beacon's frequency minus 868 000 000 Hz, about 150 000. Close gqrx before the next step; only one program can use a dongle at a time.)
 
-2. python live_aoa.py live --beacon-hz B
-   The top plot is the spectrum of both dongles, around the two tones. The other two stay empty until you write the two functions.
+2. Write snapshot() and angle_spectrum() in aoa_student.py. Read live() in live_aoa.py first: the marked part is where your two functions are called, and what is done with what they return.
 
-3. Write snapshot() and angle_spectrum() in aoa_student.py. Close the window and run step 2 again after every change.
-   The middle plot is the angle over the last 60 seconds: the dots from the phase step of your snapshots, the line from the peak of your angle spectrum. The line trails the dots by about a second, because it is made from the last 10 snapshots.
+3. python live_aoa.py live --beacon-hz B
+   It stops with an error until snapshot() is written. Until angle_spectrum() is written, the line sits at -90 and the bottom plot stays empty. Close the window and run it again after every change.
+   The top plot is the spectrum of both dongles, around the two tones. The middle plot is the angle over the last 60 seconds: the dots from the phase step of your snapshots, the line from the peak of your angle spectrum. The line trails the dots by about a second, because it is made from the last 10 snapshots. The bottom plot is your angle spectrum.
 
 4. The target is moved around the room. Show the window while it moves: the angle should follow it.
 

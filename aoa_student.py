@@ -29,7 +29,7 @@ def snapshot(frame):
     The live window turns the phase of dongle 1 relative to dongle 0 into an angle,
     and plots it as dots.
     """
-    raise NotImplementedError("snapshot() is not written yet")
+    pass
 
 
 def angle_spectrum(snapshots, theta_deg, frame):
@@ -42,4 +42,4 @@ def angle_spectrum(snapshots, theta_deg, frame):
     Return a real array, one value per angle in theta_deg (power, not dB). Its peak
     is the angle of the target. The live window plots it in dB and marks the peak.
     """
-    raise NotImplementedError("angle_spectrum() is not written yet")
+    pass
