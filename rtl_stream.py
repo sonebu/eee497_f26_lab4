@@ -19,6 +19,7 @@
 import collections
 import os
 import subprocess
+import sys
 import threading
 import time
 
@@ -51,6 +52,9 @@ class Dongle:
         self.log = collections.deque(maxlen=20)          # what rtl_sdr prints
         cmd = [cfg.RTL_SDR, "-d", device, "-f", str(cfg.RTL_CENTER_HZ),
                "-s", str(self.fs), "-g", str(gain_db), "-"]
+        if cfg.REPLAY:                                  # a recording, played by play_iq.py
+            here = os.path.dirname(os.path.abspath(__file__))
+            cmd = [sys.executable, os.path.join(here, "play_iq.py"), cfg.REPLAY, device]
         try:
             self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
         except OSError as e:
@@ -60,7 +64,7 @@ class Dongle:
                                          for line in self.proc.stderr], daemon=True).start()
 
     def _read(self):
-        text_mode = os.name == "nt"
+        text_mode = os.name == "nt" and not cfg.REPLAY
         cr = odd = b""
         while True:
             chunk = os.read(self.proc.stdout.fileno(), 1 << 16)

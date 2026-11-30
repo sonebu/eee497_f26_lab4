@@ -21,6 +21,7 @@ Files:
     live_aoa.py       the program you run. It finds the beacon's tone, and plots the spectrum, the angle over time and your angle spectrum.
     rtl_stream.py     the streaming: reads every dongle, finds the beacon's chirp, and cuts one block per dongle at the same moment. No need to change it. Its first lines say how the blocks are made.
     lab4_config.py    the settings
+    play_iq.py        plays a recording in place of the dongles (see below)
 
 Steps:
 
@@ -35,5 +36,9 @@ Steps:
    The top plot is the spectrum of both dongles, around the two tones. The middle plot is the angle over the last 60 seconds: the dots from the phase step of your snapshots, the line from the peak of your angle spectrum. The line trails the dots by about a second, because it is made from the last 10 snapshots. The bottom plot is your angle spectrum.
 
 4. The target is moved around the room. Show the window while it moves: the angle should follow it.
+
+If your dongles do not work on your laptop, you will get a recording of the room, with the target standing still, then moving, then standing still again. It runs the same window and your same functions, with no dongles:
+
+    python live_aoa.py live --replay FILE.npz
 
 Hand in the whole folder, zipped.

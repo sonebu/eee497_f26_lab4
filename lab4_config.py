@@ -24,3 +24,5 @@ SPACING_M = 0.17              # distance between the two antennas
 
 # The rtl_sdr program. --rtl-sdr PATH overrides this.
 RTL_SDR = "/usr/bin/rtl_sdr" if os.path.exists("/usr/bin/rtl_sdr") else (shutil.which("rtl_sdr") or "rtl_sdr")
+
+REPLAY = None                 # a recording to play in place of the dongles (--replay FILE)

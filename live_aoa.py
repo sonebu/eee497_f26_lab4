@@ -2,6 +2,7 @@
 #
 #   python live_aoa.py scan                  the tones each dongle sees, and the beacon's B
 #   python live_aoa.py live --beacon-hz B    the live window
+#   python live_aoa.py live --replay FILE    the same, from a recording, with no dongles
 #
 #   --dongles 0,1      rtl_sdr device indices, dongle 0 first
 #   --gain 30          a lower dongle gain, if scan shows clip above 0.1 %
@@ -163,11 +164,16 @@ def main():
     ap.add_argument("--dongles", default="0,1")
     ap.add_argument("--gain", type=float, default=cfg.RTL_GAIN_DB)
     ap.add_argument("--rtl-sdr", help="path of rtl_sdr (rtl_sdr.exe)")
+    ap.add_argument("--replay", help="a recording (.npz) in place of the dongles")
     ap.add_argument("--solution", default="aoa_student.py")
     args = ap.parse_args()
     args.dongles = args.dongles.split(",")
     if args.rtl_sdr:
         cfg.RTL_SDR = args.rtl_sdr
+    if args.replay:
+        cfg.REPLAY = args.replay
+        if args.beacon_hz == cfg.BEACON_RX_HZ:          # not given: the recording has it
+            args.beacon_hz = float(np.mean(np.load(args.replay)["beacon_hz"]))
     if args.mode == "scan":
         scan(args)
     else:
